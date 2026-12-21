@@ -4,15 +4,20 @@ App (PWA) para el móvil de seguimiento de objetivos, proyectos, hábitos y tiem
 
 ## Qué incluye
 
-- **Hoy**: recomendaciones del día, prioridades (tareas vencidas, de hoy y de prioridad alta), hábitos con un toque y agenda por bloques de tiempo, con detección del siguiente hueco libre.
-- **Objetivos** por áreas de vida, medibles con un número (km, €, libros…) o con tareas. Cada objetivo compara el progreso real con el esperado según su fecha límite y muestra si va en camino, adelantado, retrasado o vencido.
-- **Proyectos y tareas** vinculados a objetivos, con prioridad, fecha y duración estimada. Hay una bandeja de tareas sueltas.
-- **Hábitos** diarios o semanales, con rachas, marcado de los últimos 7 días y mapa de 4 semanas.
-- **Análisis**: indicadores clave, tiempo por área, tareas por día, avance frente a lo esperado y constancia en los hábitos.
-- **Recomendaciones automáticas** con más de 20 reglas: objetivos retrasados o parados, objetivos sin acciones, exceso de frentes abiertos, desequilibrio entre áreas, sobrecarga del día, planificación poco realista, rachas en riesgo, hábitos demasiado grandes, recordatorio de revisión semanal…
-- **Coach con IA** (opcional): análisis general, planificación de la semana, organización del día o pregunta libre. Usa tu propia clave de API de Anthropic.
-- **Revisión semanal guiada**: logros, dificultades, aprendizajes, energía, satisfacción por área y foco de la semana siguiente.
-- Funciona **sin conexión**, en modo claro y oscuro, y se puede instalar en la pantalla de inicio.
+Una app deliberadamente sencilla:
+
+- **Hoy**: tu objetivo principal (y por qué es importante), tus hábitos del día para marcar con un toque (máximo 5) y el consejo de la guía.
+- **Progreso**: constancia de los últimos 14 días, evolución semanal y, por hábito, racha, últimos 7 días (para corregir) y mapa de 4 semanas. Si el objetivo se mide con un número, se actualiza aquí.
+- **Guía**: decide cuándo **añadir** un objetivo o un hábito, cuándo **mantener** y cuándo **quitar o pausar** algo.
+  - Se empieza con **1 objetivo principal** y 1-3 hábitos.
+  - Para añadir otro objetivo hacen falta 21 días con los objetivos actuales, una constancia de al menos el 80 % y una carga semanal que se sienta llevadera. Máximo 3 objetivos.
+  - Para un hábito nuevo bastan 14 días estables desde el último.
+  - Si la constancia baja del 50 % o la carga se siente excesiva, propone pausar el objetivo secundario o el hábito que menos se cumple.
+  - Una pregunta semanal («¿cómo sientes la carga?») alimenta la decisión.
+  - Opcionalmente, una **IA** (Claude, con tu propia clave) responde a «¿añado, mantengo o quito algo?» o a cualquier pregunta.
+- Funciona sin conexión, en modo claro y oscuro, y se instala en la pantalla de inicio.
+
+Los datos de la versión anterior (proyectos, tareas, agenda…) se convierten automáticamente: se conservan objetivos y hábitos, y la copia original queda guardada en el dispositivo.
 
 ## Privacidad
 
@@ -41,10 +46,10 @@ npm run icons     # regenera los PNG a partir de public/icon.svg (requiere Playw
 
 ```
 src/
-  store.ts            modelo de datos, persistencia y cálculos (progreso, ritmo, rachas)
-  dates.ts            utilidades de fechas en hora local
-  engine/insights.ts  motor de recomendaciones por reglas
-  engine/ai.ts        coach con IA (Claude, llamado desde el navegador)
-  components/         componentes de interfaz y formularios
-  screens/            pantallas (Hoy, Objetivos, Proyectos, Hábitos, Análisis…)
+  store.ts          modelo de datos, persistencia, migración y cálculos (rachas, constancia)
+  dates.ts          utilidades de fechas en hora local
+  engine/guide.ts   reglas de la guía (añadir, mantener, quitar)
+  engine/ai.ts      guía con IA (Claude, llamado desde el navegador)
+  components/       componentes de interfaz y formularios
+  screens/          Hoy, Progreso, Guía, Bienvenida y Ajustes
 ```

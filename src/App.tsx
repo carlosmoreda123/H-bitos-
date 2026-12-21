@@ -1,34 +1,28 @@
 import { useEffect, useState } from 'react';
 import { useStore } from './store';
-import { Insight, Tab } from './engine/insights';
 import { useSheet } from './components/ui';
-import { BlockForm } from './components/forms';
-import Today, { nextFreeSlot } from './screens/Today';
-import Goals from './screens/Goals';
-import Projects from './screens/Projects';
-import Habits from './screens/Habits';
-import Analysis from './screens/Analysis';
+import Today from './screens/Today';
+import ProgressScreen from './screens/Progress';
+import Guide from './screens/Guide';
 import SettingsSheet from './screens/Settings';
 import Onboarding from './screens/Onboarding';
-import { ReviewForm } from './screens/Review';
-import { todayKey } from './dates';
+
+type Tab = 'hoy' | 'progreso' | 'guia';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'hoy', label: 'Hoy', icon: 'M12 3v2m0 14v2m9-9h-2M5 12H3m15.4-6.4-1.4 1.4M7 17l-1.4 1.4m12.8 0L17 17M7 7 5.6 5.6M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z' },
-  { id: 'objetivos', label: 'Objetivos', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-4a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z' },
-  { id: 'proyectos', label: 'Proyectos', icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z' },
-  { id: 'habitos', label: 'Hábitos', icon: 'M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10Zm-3-10 2 2 4-4' },
-  { id: 'analisis', label: 'Análisis', icon: 'M4 20V10m6 10V4m6 16v-7m4 7H2' },
+  { id: 'hoy', label: 'Hoy', icon: 'M5 12.5l4.5 4.5L19 7.5' },
+  { id: 'progreso', label: 'Progreso', icon: 'M4 20V12m6 8V6m6 14v-9m4 9H2' },
+  { id: 'guia', label: 'Guía', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z' },
 ];
 
 export default function App() {
   const s = useStore();
-  const [tab, setTab] = useState<Tab>(() => (location.hash.slice(1) as Tab) || 'hoy');
+  const [tab, setTab] = useState<Tab>(() => {
+    const h = location.hash.slice(1) as Tab;
+    return TABS.some((t) => t.id === h) ? h : 'hoy';
+  });
   const settings = useSheet();
-  const review = useSheet();
-  const plan = useSheet();
 
-  // Tema
   useEffect(() => {
     const root = document.documentElement;
     if (s.settings.theme === 'system') root.removeAttribute('data-theme');
@@ -46,12 +40,6 @@ export default function App() {
 
   if (!s.onboarded) return <Onboarding />;
 
-  const onInsight = (i: Insight) => {
-    if (i.action === 'review') return review.open(true);
-    if (i.action === 'plan') return plan.open(true);
-    if (i.tab) setTab(i.tab);
-  };
-
   return (
     <div className="app">
       <div className="topbar">
@@ -62,11 +50,9 @@ export default function App() {
       </div>
 
       <main>
-        {tab === 'hoy' && <Today s={s} onInsight={onInsight} go={setTab} />}
-        {tab === 'objetivos' && <Goals s={s} />}
-        {tab === 'proyectos' && <Projects s={s} />}
-        {tab === 'habitos' && <Habits s={s} />}
-        {tab === 'analisis' && <Analysis s={s} onInsight={onInsight} />}
+        {tab === 'hoy' && <Today s={s} goGuide={() => setTab('guia')} />}
+        {tab === 'progreso' && <ProgressScreen s={s} />}
+        {tab === 'guia' && <Guide s={s} />}
       </main>
 
       <nav className="tabbar" aria-label="Secciones">
@@ -79,8 +65,6 @@ export default function App() {
       </nav>
 
       {settings.isOpen && <SettingsSheet s={s} onClose={settings.close} />}
-      {review.isOpen && <ReviewForm s={s} onClose={review.close} />}
-      {plan.isOpen && <BlockForm s={s} defaults={{ date: todayKey(), ...nextFreeSlot(s, todayKey(), 90) }} onClose={plan.close} />}
     </div>
   );
 }

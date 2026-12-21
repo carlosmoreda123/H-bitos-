@@ -36,12 +36,7 @@ export default function SettingsSheet({ s, onClose }: { s: State; onClose: () =>
       <Field label="Tema">
         <Segmented value={s.settings.theme} onChange={(theme) => setSettings({ theme })} options={[{ value: 'system', label: 'Sistema' }, { value: 'light', label: 'Claro' }, { value: 'dark', label: 'Oscuro' }]} />
       </Field>
-      <div className="row2">
-        <Field label="Empieza el día"><input type="time" value={s.settings.dayStart} onChange={(e) => setSettings({ dayStart: e.target.value })} /></Field>
-        <Field label="Termina el día"><input type="time" value={s.settings.dayEnd} onChange={(e) => setSettings({ dayEnd: e.target.value })} /></Field>
-      </div>
-
-      <h3 className="settings-h">Coach con IA</h3>
+      <h3 className="settings-h">Guía con IA (opcional)</h3>
       <Field label="Clave de API de Anthropic" hint="Créala en console.anthropic.com → API Keys. Se guarda solo en este dispositivo y no se incluye en las copias de seguridad.">
         <div className="input-row">
           <input type={showKey ? 'text' : 'password'} value={s.settings.apiKey} onChange={(e) => setSettings({ apiKey: e.target.value.trim() })} placeholder="sk-ant-…" autoComplete="off" spellCheck={false} />
@@ -60,11 +55,11 @@ export default function SettingsSheet({ s, onClose }: { s: State; onClose: () =>
         <button className="btn block" onClick={download}>⬇ Exportar copia de seguridad</button>
         <button className="btn block" onClick={() => file.current?.click()}>⬆ Importar copia</button>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ''; }} />
-        <button className="btn block" onClick={() => { if (window.confirm('Esto sustituirá tus datos actuales por datos de ejemplo. ¿Continuar?')) { loadDemo(); setMsg('Datos de ejemplo cargados.'); } }}>Cargar datos de ejemplo</button>
+        <button className="btn block" onClick={() => { if (window.confirm('Esto sustituirá tus datos actuales por datos de ejemplo. ¿Continuar?')) { loadDemo(); setMsg('Datos de ejemplo cargados.'); } }}>Ver datos de ejemplo</button>
         <button className="btn danger block" onClick={() => { if (window.confirm('¿Borrar TODOS tus datos? No se puede deshacer.')) { resetAll(); onClose(); } }}>Borrar todos los datos</button>
       </div>
       {msg && <p className="ok-text">{msg}</p>}
-      <p className="muted tiny center">Norte · versión 0.1</p>
+      <p className="muted tiny center">Norte · versión 0.2</p>
     </Sheet>
   );
 }

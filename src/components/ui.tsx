@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
-import { Area, Pace, PACE_LABEL, State } from '../store';
+import { Habit } from '../store';
 
 // ---------- Hojas (modales) con soporte para el botón "atrás" del móvil ----------
 
@@ -91,36 +91,9 @@ export function Segmented<T extends string | number>({ value, options, onChange 
   );
 }
 
-export function AreaPicker({ areas, value, onChange, allowNone }: { areas: Area[]; value?: string; onChange: (id?: string) => void; allowNone?: boolean }) {
-  return (
-    <div className="chips">
-      {allowNone && (
-        <button type="button" className={`chip ${!value ? 'on' : ''}`} onClick={() => onChange(undefined)}>Ninguna</button>
-      )}
-      {areas.map((a) => (
-        <button key={a.id} type="button" className={`chip ${value === a.id ? 'on' : ''}`} onClick={() => onChange(a.id)}>
-          <span className="dot" style={{ background: areaColor(a) }} />
-          {a.emoji} {a.name}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // ---------- Visualización ----------
 
-export const areaColor = (a?: Area) => (a ? `var(--c${(a.color % 8) + 1})` : 'var(--muted)');
-
-export function AreaTag({ s, id }: { s: State; id?: string }) {
-  const a = s.areas.find((x) => x.id === id);
-  if (!a) return null;
-  return (
-    <span className="area-tag">
-      <span className="dot" style={{ background: areaColor(a) }} />
-      {a.name}
-    </span>
-  );
-}
+export const habitColor = (h?: Habit) => (h ? `var(--c${(h.color % 5) + 1})` : 'var(--muted)');
 
 export function Progress({ value, expected, color, label }: { value: number; expected?: number | null; color?: string; label?: string }) {
   const pct = Math.round(value * 100);
@@ -133,15 +106,6 @@ export function Progress({ value, expected, color, label }: { value: number; exp
         )}
       </div>
     </div>
-  );
-}
-
-export function PaceBadge({ pace }: { pace: Pace }) {
-  const p = PACE_LABEL[pace];
-  return (
-    <span className={`badge tone-${p.tone}`}>
-      <span aria-hidden>{p.icon}</span> {p.label}
-    </span>
   );
 }
 
